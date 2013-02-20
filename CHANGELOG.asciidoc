@@ -1,6 +1,7 @@
 == 0.1.1
 
 * Sync with version 0.1.1 of Asciidoctor
+* Created the changelog
 
 == 0.1.0 (2013-02-19)
 
