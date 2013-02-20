@@ -1,0 +1,9 @@
+== 0.1.1
+
+* Sync with version 0.1.1 of Asciidoctor
+
+== 0.1.0 (2013-02-19)
+
+* Initial release
+* Sync with version 0.1.0 of Asciidoctor
+* Source directory, output directory and backend as configurable options
