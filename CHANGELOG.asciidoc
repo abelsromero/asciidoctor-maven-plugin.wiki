@@ -2,6 +2,7 @@
 
 * Sync with version 0.1.1 of Asciidoctor
 * Created the changelog
+* Added CI done by Travis-CI
 
 == 0.1.0 (2013-02-19)
 
