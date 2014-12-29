@@ -1,0 +1,10 @@
+This pages lists improvements and changes done in link:https://github.com/asciidoctor/asciidoctorj[AsciidoctorJ] which should be integrated into the plugin footnote:[Some may apply to the link:https://github.com/asciidoctor/asciidoctor-gradle-plugin[asciidoctor-gradle-plugin] plugin as well]:
+
+== Fixes
+. link:https://github.com/asciidoctor/asciidoctorj/issues/253[Add an API method to require a library]
+
+== New features
+. Custom extensions: see  the link:https://github.com/asciidoctor/asciidoctorj[Extension API section] on AscidoctorJ documentation.
+
+== Contributing
+Feel free to take any bullet and send a PR.
