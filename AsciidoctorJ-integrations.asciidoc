@@ -6,5 +6,8 @@ This pages lists improvements and changes done in link:https://github.com/asciid
 == New features
 . Custom extensions: see  the link:https://github.com/asciidoctor/asciidoctorj[Extension API section] on AscidoctorJ documentation.
 
+== Features to test (if they're usefull)
+. Setting custom classloader (https://github.com/asciidoctor/asciidoctorj/issues/258)
+
 == Contributing
 Feel free to take any bullet and send a PR.
