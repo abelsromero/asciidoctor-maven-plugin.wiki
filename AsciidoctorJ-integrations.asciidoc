@@ -9,5 +9,8 @@ This pages lists improvements and changes done in link:https://github.com/asciid
 == Features to test (if they're usefull)
 . Setting custom classloader (https://github.com/asciidoctor/asciidoctorj/issues/258)
 
+== Improvements
+· Update documentation about backends
+
 == Contributing
 Feel free to take any bullet and send a PR.
