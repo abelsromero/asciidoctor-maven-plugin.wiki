@@ -10,7 +10,7 @@ This pages lists improvements and changes done in link:https://github.com/asciid
 . Setting custom classloader (https://github.com/asciidoctor/asciidoctorj/issues/258)
 
 == Improvements
-· Update documentation about backends
+· Update documentation about backends. e.g. configuring styles in PDF (http://discuss.asciidoctor.org/Rendering-in-PDF-with-Maven-td2689.html, http://asciidoctor.org/docs/convert-asciidoc-to-pdf/) or extra requeriments for diagrams.
 
 == Contributing
 Feel free to take any bullet and send a PR.
