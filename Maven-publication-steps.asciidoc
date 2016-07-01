@@ -1,0 +1,128 @@
+:maven-settings-path: $HOME/.m2/settings.xml
+= Release steps
+
+This document explains the steps to complete the publication of the `asciidoctor-maven-plugin` into Maven Central.
+
+[NOTE]
+====
+This guide assumes that:
+
+* You already have a GPG key and GPG tool for signing
+* You have permissions to publish into Asciidoctor's Bintray repo and sync into Maven Central (requires OS Sonatype account)
+* Some familiarity with Maven configuration and commands
+====
+
+== Release preparation (to be done only once)
+
+. Maven's Bintray setup
++
+Add your Bintray credentials to your Maven settings, usually in `{maven-settings-path}`.
++
+Credential details can be found in the option under 'Your Profile' > 'Edit' > 'API Key' in Bintray's site.
+Look for the `Show` button to see the key.
++
+[source, xml]
+----
+<servers>
+	<server>
+		<id>bintray-asciidoctor-maven-asciidoctor-maven-plugin</id> <1>
+		<username>BINTRAY_USERNAME</username>
+		<password>BINTRAY_API_KEY</password>
+	</server>
+</servers>
+----
+<1> The id must match exactly the id in the `distributionManagement` section.
+
+. GitHub setup
++
+This step is not mandatory depending on your local configuration, but doing it ensures a reproducible build without surprises.
+This is then, highly recommended.
++
+Add your GitHub credentials to your Maven settings (`{maven-settings-path}`) like in the example below.
++
+[source, xml]
+.$HOME/.m2/settings.xml
+----
+<servers>
+	<server>
+		 <id>github</id> <1>
+		 <username>GITHUM_USERNAME</username> <2>
+		 <password>GITHUB_PASSWORD</password>
+	</server>
+</servers>
+----
+<1> The id must match exactly the id used in the command in later steps
+<2> Note it's the username, not the email account
+
+. Maven's GPG setup
++
+Add your GPG information in `$HOME/.m2/settings.xml` as a profile and activate it as in the example below.
++
+
+[source,xml]
+----
+<profile>
+	<id>gpg</id>
+	<properties>
+		<gpg.executable>gpg2</gpg.executable>
+		<gpg.passphrase>GPG_PASHPRHASE</gpg.passphrase> <1>
+	</properties>
+</profile>
+
+<activeProfiles>
+	<activeProfile>gpg</activeProfile> <2>
+</activeProfiles>
+----
+<1> Passphrase to your GPG keychain
+<2> Profile activated by default
+
+== Plugin release steps
+
+// TODO Review if this still necessary
+// Change version number manually and remove SNAPSHOT from it. This is because Bintray does not allow the release of snapshots.
+
+. Prepare the release
++
+[IMPORTANT]
+====
+Before continuing, please check that:
+
+- [x] gpg profile is activated, or else it will fail when trying to sing.
+- [x] Git command is available in the shell path
+- [x] Github credentials are available, if not cached, you need to add them in settings.xml, and use -Dproject.scm.id=github as seen in the previous section
+- [x] Signature works: `mvn verify -Prelease -Pgpg -DskipTests`
+- [x] All tests pass
+====
++
+Execute the prepare goal of the `maven-release-plugin`
+
+ $> mvn release:prepare --batch-mode -Drelease -DdevelopmentVersion=1.5.4-SNAPSHOT -DreleaseVersion=1.5.3 -Dtag=asciidoctor-maven-plugin-1.5.3 -Pgpg -Dproject.scm.id=github
++
+_If something fails during this process, clean temporal files and restart._
+
+. Deploy to Bintray
++
+Execute Maven's deploy goal to publish in Bintray
+
+ $> mvn deploy -Prelease
++
+NOTE: Use -DskipTests if everything has been checked before to speed up this step.
++
+_If something fails during this process, clean temporal files and restart._
++
+////
+example of failure due to wrong gpg password
+
+[INFO] --- maven-gpg-plugin:1.5:sign (sign-artifacts) @ asciidoctor-maven-plugin ---
+gpg: no default secret key: Bad passphrase
+gpg: signing failed: Bad passphrase
+////
+
+. Synchronize with Maven Central
++
+Go to Asciidoctor's maven repository in Bintray (https://bintray.com/asciidoctor/maven/asciidoctor-maven-plugin/) to complet the process.
+Use the `Sync` button in the Bintray interface to make the release permanent in Maven Central.
++
+Fill the login information with your OS Sonatype account, and press the `Sync` button found in the `Maven Central` tab.
++
+If this is not done the files remain in a staged state for 24 hours, after which they are deleted.
