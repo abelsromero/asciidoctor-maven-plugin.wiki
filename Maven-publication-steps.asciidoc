@@ -41,7 +41,6 @@ This is then, highly recommended.
 Add your GitHub credentials to your Maven settings (`{maven-settings-path}`) like in the example below.
 +
 [source, xml]
-.$HOME/.m2/settings.xml
 ----
 <servers>
 	<server>
