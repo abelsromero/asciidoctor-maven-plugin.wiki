@@ -6,28 +6,28 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 :maven-settings-path: $HOME/.m2/settings.xml
-
 = Release steps
 
-This document explains the steps to complete the publication of the `asciidoctor-maven-plugin` into Maven Central.
+This document explains the steps to complete the publication of the `asciidoctor-maven-plugin` from a local build to Maven Central.
 
 [NOTE]
 ====
 This guide assumes that:
 
-* You already have a GPG key and GPG tool for signing
+* You already have a GPG key and GPG tool installed for signing
 * You have permissions to publish into Asciidoctor's Bintray repo and sync into Maven Central (requires OS Sonatype account)
 * Some familiarity with Maven configuration and commands
 ====
 
 == Release preparation (to be done only once)
 
-. Maven's Bintray setup
+. [[bintray-setup]]Maven's Bintray setup
 +
-Add your Bintray credentials to your Maven settings, usually in `{maven-settings-path}`.
+Add your Bintray credentials (username and api key) to your Maven settings as in the example below.
+Usually found in `{maven-settings-path}`.
 +
-Credential details can be found in the option under 'Your Profile' > 'Edit' > 'API Key' in Bintray's site.
-Look for the `Show` button to see the key.
+The api key can be found browsing to 'Your Profile' > 'Edit' > 'API Key' in Bintray's site once you have logged in.
+Use the `Show` button to see the key.
 +
 [source, xml]
 ----
@@ -39,14 +39,14 @@ Look for the `Show` button to see the key.
 	</server>
 </servers>
 ----
-<1> The id must match exactly the id in the `distributionManagement` section.
+<1> The id must match exactly the id in the `distributionManagement` section of the project's `pom.xml`
 
-. GitHub setup
+. [[github-setup]]GitHub setup
 +
-This step is not mandatory depending on your local configuration, but doing it ensures a reproducible build without surprises.
+This step is not mandatory. It depends on your local configuration, but doing it ensures a reproducible build without surprises.
 This is then, highly recommended.
 +
-Add your GitHub credentials to your Maven settings (`{maven-settings-path}`) like in the example below.
+Add your GitHub credentials to your Maven settings (`{maven-settings-path}`) as in the example below.
 +
 [source, xml]
 ----
@@ -61,9 +61,11 @@ Add your GitHub credentials to your Maven settings (`{maven-settings-path}`) lik
 <1> The id must match exactly the id used in the command in later steps
 <2> Note it's the username, not the email account
 
-. Maven's GPG setup
+. [[gpg-setup]]Maven's GPG setup
 +
-Add your GPG information in `$HOME/.m2/settings.xml` as a profile and activate it as in the example below.
+Add your GPG information to your Maven settings (`{maven-settings-path}`) as a profile.
++
+The use of a profile is recommended to be able to use different signing configurations and keep configuration tidy, but it's not mandatory.
 +
 
 [source,xml]
@@ -94,18 +96,19 @@ Add your GPG information in `$HOME/.m2/settings.xml` as a profile and activate i
 ====
 Before continuing, please check that:
 
-- [x] gpg profile is activated, or else it will fail when trying to sing.
-- [x] Git command is available in the shell path
-- [x] Github credentials are available, if not cached, you need to add them in settings.xml, and use -Dproject.scm.id=github as seen in the previous section
-- [x] Signature works: `mvn verify -Prelease -Pgpg -DskipTests`
-- [x] All tests pass
+- [x] gpg maven profile is <<gpg-setup, activated>>, or else it will fail when trying to sign
+- [x] `git` and gpg (binary name may deppend on tool used) command is available in the shell path
+- [x] Github credentials are available. If not cached, you need to add them in settings.xml, and use -Dproject.scm.id=github as seen in <<github-setup,previous section>>
+- [x] Signature works. You can test it with this command `mvn verify -Prelease -Pgpg -DskipTests`
+- [x] All tests pass! Remember to use `-Prun-its` to execute integration tests
 ====
 +
-Execute the prepare goal of the `maven-release-plugin`
+Execute the prepare goal of the `maven-release-plugin`.
+You'll have to adjust `developmentVersion`, `releaseVersion` and `tag`.
 
  $> mvn release:prepare --batch-mode -Drelease -DdevelopmentVersion=1.5.4-SNAPSHOT -DreleaseVersion=1.5.3 -Dtag=asciidoctor-maven-plugin-1.5.3 -Pgpg -Dproject.scm.id=github
 +
-_If something fails during this process, clean temporal files and restart._
+_If something fails during this process, clean temporal files, check all previous steps and restart._
 
 . Deploy to Bintray
 +
@@ -113,9 +116,9 @@ Execute Maven's deploy goal to publish in Bintray
 
  $> mvn deploy -Prelease
 +
-NOTE: Use -DskipTests if everything has been checked before to speed up this step.
+NOTE: You can use -DskipTests if everything has been checked before to speed up this step.
 +
-_If something fails during this process, clean temporal files and restart._
+_If something fails during this process, clean temporal files, check all previous steps and restart._
 +
 ////
 example of failure due to wrong gpg password
@@ -127,9 +130,10 @@ gpg: signing failed: Bad passphrase
 
 . Synchronize with Maven Central
 +
+IMPORTANT: If this is not done the files remain in a staged state for 24 hours, after which they are deleted.
++
 Go to Asciidoctor's maven repository in Bintray (https://bintray.com/asciidoctor/maven/asciidoctor-maven-plugin/) to complet the process.
 Use the `Sync` button in the Bintray interface to make the release permanent in Maven Central.
 +
 Fill the login information with your OS Sonatype account, and press the `Sync` button found in the `Maven Central` tab.
 +
-If this is not done the files remain in a staged state for 24 hours, after which they are deleted.
