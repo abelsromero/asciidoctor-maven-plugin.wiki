@@ -74,7 +74,7 @@ The use of a profile is recommended to be able to use different signing configur
 	<id>gpg</id>
 	<properties>
 		<gpg.executable>gpg2</gpg.executable>
-		<gpg.passphrase>GPG_PASHPRHASE</gpg.passphrase> <1>
+		<gpg.passphrase>GPG_PASSPHRASE</gpg.passphrase> <1>
 	</properties>
 </profile>
 
