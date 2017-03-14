@@ -108,7 +108,7 @@ You'll have to adjust `developmentVersion`, `releaseVersion` and `tag`.
 
  $> mvn release:prepare --batch-mode -Drelease -DdevelopmentVersion=1.5.4-SNAPSHOT -DreleaseVersion=1.5.3 -Dtag=asciidoctor-maven-plugin-1.5.3 -Pgpg -Dproject.scm.id=github
 +
-_If something fails during this process, clean temporal and newly created files, check all previous steps and restart._
+_If something fails during this step, clean temporal and newly created files, check all previous steps and restart._
 
 . Deploy to Bintray
 +
@@ -118,7 +118,7 @@ Execute Maven's deploy goal to publish in Bintray
 +
 NOTE: You can use -DskipTests if everything has been checked before to speed up this step.
 +
-_If something fails during this process, clean temporal files, check all previous steps and restart._
+_If something fails during this step, clean temporal and newly created files, check all previous steps and restart._
 +
 ////
 example of failure due to wrong gpg password
