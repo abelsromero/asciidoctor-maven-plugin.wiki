@@ -109,7 +109,7 @@ You'll have to adjust `developmentVersion`, `releaseVersion` and `tag`.
  $> mvn release:prepare --batch-mode -Drelease -DdevelopmentVersion=1.5.4-SNAPSHOT -DreleaseVersion=1.5.3 -Dtag=asciidoctor-maven-plugin-1.5.3 -Pgpg -Dproject.scm.id=github
 +
 _If something fails during this step, clean temporal and newly created files, also reset any commit made to your local repo, and finally check all previous steps and restart._
-
++
 Note that if you want to test this in your own github repo, replace the owner (`asciidoctor`) by your username in the `<scm>` section.
 
 . Deploy to Bintray
