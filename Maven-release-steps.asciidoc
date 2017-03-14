@@ -15,7 +15,7 @@ This document explains the steps to complete the publication of the `asciidoctor
 This guide assumes that:
 
 * You already have a GPG key and GPG tool installed for signing.
-* You have SSH authentication enabled for Github (see https://help.github.com/articles/connecting-to-github-with-ssh/). This is required to be able to push the new tag.
+* You have SSH authentication enabled for Github (see https://help.github.com/articles/connecting-to-github-with-ssh/). This is required to push the new tag.
 * You have permissions to publish into Asciidoctor's Bintray repo and sync into Maven Central (requires OS Sonatype account).
 * Some familiarity with Maven configuration and commands.
 ====
