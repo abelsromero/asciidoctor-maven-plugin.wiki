@@ -113,6 +113,13 @@ _If something fails during this step, clean temporal and newly created files, al
 +
 Note that if you want to test this in your own github repo, replace the owner (`asciidoctor`) by your username in the `<scm>` section.
 
+. Update documentation
++
+Before commiting the changes, the following changes to documentations must be done:
++
+* Update :release-version: attribute in `README.adoc`.
+* Add reference to the old README in the proper tag in the `README.adoc` introduction note.
+
 . Deploy to Bintray
 +
 Execute Maven's deploy goal to publish in Bintray
