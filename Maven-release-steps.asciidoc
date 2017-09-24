@@ -147,3 +147,4 @@ Use the `Sync` button in the Bintray interface to make the release permanent in 
 +
 Fill the login information with your OS Sonatype account, and press the `Sync` button found in the `Maven Central` tab.
 +
+. Update projects pom with next snapshot version
