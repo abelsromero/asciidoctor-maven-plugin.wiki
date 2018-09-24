@@ -128,10 +128,7 @@ Execute Maven's deploy goal to publish in Bintray
 +
 NOTE: You can use -DskipTests if everything has been checked before to speed up this step.
 +
-_If something fails during this step, tags and prepare commits will be already pushed to asciidoctor repo.
-
-Check code is correct, set version in pom.xml to the release version (with no SNAPSHOT) and deploy again with `mvn deploy -Prelease-profile`.
-_
+_If something fails during this step, tags and prepare commits will be already pushed to asciidoctor repo. Check code is correct, set version in pom.xml to the release version (with no SNAPSHOT) and deploy again with `mvn deploy -Prelease-profile`._
 +
 ////
 example of failure due to wrong gpg password
