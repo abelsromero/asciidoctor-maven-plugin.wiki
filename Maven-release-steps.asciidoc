@@ -100,7 +100,7 @@ Before continuing, please check that:
 - [x] gpg maven profile is <<gpg-setup, activated>>, or else it will fail when trying to sign
 - [x] `git` and gpg (binary name may deppend on tool used) command is available in the shell path
 - [x] Github credentials are available. If not cached, you need to add them in settings.xml, and use -Dproject.scm.id=github as seen in <<github-setup,previous section>>
-- [x] Signature works. You can test it with this command `mvn verify -Prelease -Pgpg -DskipTests`
+- [x] Signature works. You can test it with this command `mvn verify -Prelease-profile -Pgpg -DskipTests`
 - [x] All tests pass! Remember to use `-Prun-its` to execute integration tests
 ====
 +
@@ -124,7 +124,7 @@ Before commiting the changes, the following changes to documentations must be do
 +
 Execute Maven's deploy goal to publish in Bintray
 
- $> mvn deploy -Prelease
+ $> mvn deploy -Prelease-profile
 +
 NOTE: You can use -DskipTests if everything has been checked before to speed up this step.
 +
