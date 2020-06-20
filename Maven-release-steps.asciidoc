@@ -122,7 +122,8 @@ Before commiting the changes, the following changes to documentations must be do
 
 . Deploy to Bintray
 
-IMPORTANT: issue here, for some reasen version in pom needs to be changed manually to the released one.
+IMPORTANT: Known issue: for some reasen version in pom needs to be changed manually to the released one.
+Even when `-DdevelopmentVersion -DreleaseVersion` seem to be set fine according to the plugins docs.
 
 +
 Execute Maven's deploy goal to publish in Bintray
@@ -131,7 +132,7 @@ Execute Maven's deploy goal to publish in Bintray
 +
 NOTE: You can use -DskipTests if everything has been checked before to speed up this step.
 +
-_If something fails during this step, tags and prepare commits will be already pushed to asciidoctor repo. Check code is correct, set version in pom.xml to the release version (with no SNAPSHOT) and deploy again with `mvn deploy -Prelease-profile`._
+_If something fails during this step, tags and prepare commits will be already pushed to asciidoctor repo. Check code is correct, set version in pom.xml to the release version (important! with no SNAPSHOT or bintray will return 400 BadRequest) and deploy again with `mvn deploy -Prelease-profile`._
 +
 ////
 example of failure due to wrong gpg password
