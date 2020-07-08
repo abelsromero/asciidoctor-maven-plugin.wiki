@@ -123,6 +123,8 @@ If something fails during this step:
 ** Reset commits made by the plugin in your local repo and push force to remote to restore if necessary.
 ** Check all previous steps and restart.
 +
+This command will automatically increase the minnor version and create a tag named `asciidoctor-maven-plugin-${release-version}` by default this is OK.
+If custo version or tag is required, these can be set passing `-DreleaseVersion=${version}` or  `-Dtag=${tag-name}`.
 
 . Deploy to Bintray
 +
