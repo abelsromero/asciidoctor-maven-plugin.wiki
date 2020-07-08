@@ -1,3 +1,4 @@
+= Release steps
 ifdef::env-github[]
 :tip-caption: :bulb:
 :note-caption: :information_source:
@@ -6,7 +7,6 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 :maven-settings-path: $HOME/.m2/settings.xml
-= Release steps
 
 This document explains the steps to complete the publication of the `asciidoctor-maven-plugin` from a local build to Maven Central.
 
@@ -88,11 +88,7 @@ The use of a profile is recommended to be able to use different signing configur
 
 == Plugin release steps
 
-// TODO Review if this still necessary
 // Change version number manually and remove SNAPSHOT from it. This is because Bintray does not allow the release of snapshots.
-
-. Prepare the release
-+
 [IMPORTANT]
 ====
 Before continuing, please check that:
@@ -101,46 +97,46 @@ Before continuing, please check that:
 - [x] `git` and gpg (binary name may deppend on tool used) command is available in the shell path
 - [x] Github credentials are available. If not cached, you need to add them in settings.xml, and use -Dproject.scm.id=github as seen in <<github-setup,previous section>>
 - [x] Signature works. You can test it with this command `mvn verify -Prelease-profile -Pgpg -DskipTests`
-- [x] All tests pass! Remember to use `-Prun-its` to execute integration tests
+- [x] All tests pass! Remember to run `mvn verify -Prun-its` to execute integration tests
 ====
+
+. Update documentation
++
+Last commit before release should leave everything ready since it will be the last in the tag.
+The following changes to documentations must be done:
++
+** Update :release-version: attribute in `README.adoc`.
+** Add reference to the old README in the proper tag in the `README.adoc` introduction note.
+
+. Prepare the release
++
+If you want to test this in your own github repo, replace the owner (`asciidoctor`) with your GitHub username in the `<scm>` section.
 +
 Execute the prepare goal of the `maven-release-plugin`.
 You'll have to adjust `developmentVersion`, `releaseVersion` and `tag`.
 
- $> mvn release:prepare --batch-mode -Drelease -DdevelopmentVersion=1.5.4-SNAPSHOT -DreleaseVersion=1.5.3 -Dtag=asciidoctor-maven-plugin-1.5.3 -Pgpg -Dproject.scm.id=github
+ $ mvn -B release:prepare
 +
-_If something fails during this step, clean temporal and newly created files, also reset any commit made to your local repo, and finally check all previous steps and restart._
+If something fails during this step:
 +
-Note that if you want to test this in your own github repo, replace the owner (`asciidoctor`) by your username in the `<scm>` section.
-
-. Update documentation
+** Run `mvn release:rollback`: this will undo changes locally and remove remote tag if it has been already created.
+** Reset commits made by the plugin in your local repo and push force to remote to restore if necessary.
+** Check all previous steps and restart.
 +
-Before commiting the changes, the following changes to documentations must be done:
-+
-* Update :release-version: attribute in `README.adoc`.
-* Add reference to the old README in the proper tag in the `README.adoc` introduction note.
 
 . Deploy to Bintray
-
-IMPORTANT: Known issue: for some reasen version in pom needs to be changed manually to the released one.
-Even when `-DdevelopmentVersion -DreleaseVersion` seem to be set fine according to the plugins docs.
-
 +
 Execute Maven's deploy goal to publish in Bintray
 
- $> mvn deploy -Prelease-profile
+ $ mvn release:perform -Darguments="-Prelease-profile"
 +
-NOTE: You can use -DskipTests if everything has been checked before to speed up this step.
+NOTE: You can add -DskipTests to _-Darguments_ if everything has been checked before to speed up this step.
+Add _-Pgpg_ if the profile is not activated by default.
 +
-_If something fails during this step, tags and prepare commits will be already pushed to asciidoctor repo. Check code is correct, set version in pom.xml to the release version (important! with no SNAPSHOT or bintray will return 400 BadRequest) and deploy again with `mvn deploy -Prelease-profile`._
-+
-////
-example of failure due to wrong gpg password
-
-[INFO] --- maven-gpg-plugin:1.5:sign (sign-artifacts) @ asciidoctor-maven-plugin ---
-gpg: no default secret key: Bad passphrase
-gpg: signing failed: Bad passphrase
-////
+If something fails during this step, tags and prepare commits will be already pushed to asciidoctor repo.
+Rollback as explained in previous step and re-start. +
+However, (not recommended) if the error was punctual (e.g. network) and everything is fine.
+Check code is correct, clone the newly created tag and deploy directly with `mvn deploy -Prelease-profile`.
 
 . Synchronize with Maven Central
 +
@@ -150,5 +146,5 @@ Go to Asciidoctor's maven repository in Bintray (https://bintray.com/asciidoctor
 Use the `Sync` button in the Bintray interface to make the release permanent in Maven Central.
 +
 Fill the login information with your OS Sonatype account, and press the `Sync` button found in the `Maven Central` tab.
-+
-. Update projects pom with next snapshot version
+
+. Finally, update tag reference in main site's section in https://github.com/asciidoctor/asciidoctor.org/blob/master/docs/asciidoctor-maven-plugin.adoc.
