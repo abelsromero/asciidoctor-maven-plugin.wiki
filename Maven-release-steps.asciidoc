@@ -130,12 +130,14 @@ If custom version or tag is required, these can be set passing `-DreleaseVersion
 +
 Execute Maven's deploy goal to publish in Bintray
 
- $ mvn release:perform -Darguments="-Prelease-profile"
+ $ mvn release:perform -Darguments="-Prelease-profile -DskipTests"
 +
-NOTE:
+[NOTE]
+====
 * Depending on the OS and key management during the process you'll be asked for your gpg passphrase. The same set in `settings.xml`.
 * You can add -DskipTests to _-Darguments_ if everything has been checked before to speed up this step.
 Add _-Pgpg_ if the profile is not activated by default.
+====
 +
 If something fails during this step, tags and prepare commits will be already pushed to asciidoctor repo.
 Rollback as explained in previous step and re-start. +
