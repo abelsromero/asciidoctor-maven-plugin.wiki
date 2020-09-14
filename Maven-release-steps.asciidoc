@@ -124,7 +124,7 @@ If something fails during this step:
 ** Check all previous steps and restart.
 +
 This command will automatically increase the minnor version and create a tag named `asciidoctor-maven-plugin-${release-version}` by default this is OK.
-If custo version or tag is required, these can be set passing `-DreleaseVersion=${version}` or  `-Dtag=${tag-name}`.
+If custom version or tag is required, these can be set passing `-DreleaseVersion=${version}` or  `-Dtag=${tag-name}`.
 
 . Deploy to Bintray
 +
@@ -132,7 +132,9 @@ Execute Maven's deploy goal to publish in Bintray
 
  $ mvn release:perform -Darguments="-Prelease-profile"
 +
-NOTE: You can add -DskipTests to _-Darguments_ if everything has been checked before to speed up this step.
+NOTE:
+* Depending on the OS and key management during the process you'll be asked for your gpg passphrase. The same set in `settings.xml`.
+* You can add -DskipTests to _-Darguments_ if everything has been checked before to speed up this step.
 Add _-Pgpg_ if the profile is not activated by default.
 +
 If something fails during this step, tags and prepare commits will be already pushed to asciidoctor repo.
@@ -148,5 +150,7 @@ Go to Asciidoctor's maven repository in Bintray (https://bintray.com/asciidoctor
 Use the `Sync` button in the Bintray interface to make the release permanent in Maven Central.
 +
 Fill the login information with your OS Sonatype account, and press the `Sync` button found in the `Maven Central` tab.
+
+. Create the release in GitHub.
 
 . Finally, update tag reference in main site's section in https://github.com/asciidoctor/asciidoctor.org/blob/master/docs/asciidoctor-maven-plugin.adoc.
