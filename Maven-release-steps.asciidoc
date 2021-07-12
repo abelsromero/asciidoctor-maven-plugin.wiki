@@ -86,6 +86,8 @@ The use of a profile is recommended to be able to use different signing configur
 <1> Passphrase to your GPG keychain
 <2> Profile activated by default
 
+If you have more than one key, set `<keyname>` in the `maven-gpg-plugin` plugin configuration with the keu id.
+
 == Plugin release steps
 
 // Change version number manually and remove SNAPSHOT from it. This is because Bintray does not allow the release of snapshots.
