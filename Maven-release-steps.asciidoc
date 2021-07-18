@@ -109,7 +109,7 @@ The following changes to documentations must be done:
 +
 ** Update :release-version: attribute in `README.adoc`.
 ** Add reference to the old README in the proper tag in the `README.adoc` introduction note.
-** Update version and release version in `antora-yml`.
+** Update version and release version in `antora.yml`.
 
 . Prepare the release
 +
