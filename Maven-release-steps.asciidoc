@@ -22,19 +22,16 @@ This guide assumes that:
 
 == Release preparation (to be done only once)
 
-. [[bintray-setup]]Maven's Bintray setup
+. [[bintray-setup]]MavenCentral setup
 +
-Add your Bintray credentials (username and api key) to your Maven settings as in the example below.
+Add your MavenCentral credentials (it's recommended to use a token instead of user+password) to your Maven settings as in the example below.
 Usually found in `{maven-settings-path}`.
-+
-The api key can be found browsing to 'Your Profile' > 'Edit' > 'API Key' in Bintray's site once you have logged in.
-Use the `Show` button to see the key.
 +
 [source, xml]
 ----
 <servers>
 	<server>
-		<id>bintray-asciidoctor-maven-asciidoctor-maven-plugin</id> <1>
+		<id>osshr</id> <1>
 		<username>BINTRAY_USERNAME</username>
 		<password>BINTRAY_API_KEY</password>
 	</server>
