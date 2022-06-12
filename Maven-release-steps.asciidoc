@@ -108,6 +108,7 @@ The following changes to documentations must be done:
 ** Add reference to the old README in the proper tag in the `README.adoc` introduction note.
 ** Update version and release version in `antora.yml`.
 ** Assign version to `Unreleased` section in CHANGELOG.
+** Look for TODO's in docs that need to be made availabel for next release
 
 . Prepare the release
 +
