@@ -95,7 +95,7 @@ Before continuing, please check that:
 - [x] gpg maven profile is <<gpg-setup, activated>>, or else it will fail when trying to sign
 - [x] `git` and gpg (binary name may deppend on tool used) command is available in the shell path
 - [x] Github credentials are available. If not cached, you need to add them in settings.xml, and use -Dproject.scm.id=github as seen in <<github-setup,previous section>>
-- [x] Signature works. You can test it with this command `mvn verify -Prelease-profile -Pgpg -DskipTests`
+- [x] Signature works. You can test it with this command `mvn verify -Prelease-profile -Pgpg -DskipTests -Dgpg.keyname={KEY_ID}`. Use `gpg --list-secret-keys --keyid-format SHORT` to obtain the KEY_ID.
 - [x] All tests pass! Remember to run `mvn verify -Prun-its` to execute integration tests
 ====
 
