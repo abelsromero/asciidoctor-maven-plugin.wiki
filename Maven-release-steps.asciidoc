@@ -16,7 +16,7 @@ This guide assumes that:
 
 * You already have a GPG key and GPG tool installed for signing.
 * You have SSH authentication enabled for Github (see https://help.github.com/articles/connecting-to-github-with-ssh/). This is required to push the new tag.
-* You have permissions to publish into Asciidoctor's Bintray repo and sync into Maven Central (requires OS Sonatype account).
+* You have permissions to publish into Asciidoctor's Maven Central repo and sync into Maven Central (requires OS Sonatype account).
 * Some familiarity with Maven configuration and commands.
 ====
 
@@ -87,7 +87,7 @@ If you have more than one key, set `<keyname>` in the `maven-gpg-plugin` plugin 
 
 == Plugin release steps
 
-// Change version number manually and remove SNAPSHOT from it. This is because Bintray does not allow the release of snapshots.
+// Change version number manually and remove SNAPSHOT from it. This is because Maven Central does not allow the release of snapshots.
 [IMPORTANT]
 ====
 Before continuing, please check that:
@@ -128,9 +128,9 @@ If something fails during this step:
 This command will automatically increase the minnor version and create a tag named `asciidoctor-maven-plugin-${release-version}` by default this is OK.
 If custom version or tag is required, these can be set passing `-DreleaseVersion=${version}` or  `-Dtag=${tag-name}`.
 
-. Deploy to Bintray
+. Deploy to Maven Central
 +
-Execute Maven's deploy goal to publish in Bintray
+Execute Maven's deploy goal to publish in Maven Central
 
  $ mvn release:perform -Darguments="-Prelease-profile -DskipTests"
 +
