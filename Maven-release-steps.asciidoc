@@ -32,12 +32,12 @@ Usually found in `{maven-settings-path}`.
 <servers>
 	<server>
 		<id>osshr</id> <1>
-		<username>BINTRAY_USERNAME</username>
-		<password>BINTRAY_API_KEY</password>
+		<username>OSS_SONATYPE_USERNAME</username>
+		<password>OSS_SONATYPE_API_KEY</password>
 	</server>
 </servers>
 ----
-<1> The id must match exactly the id in the `distributionManagement` section of the project's `pom.xml`
+<1> The id must match exactly the id in the `distributionManagement` section of the project's `pom.xml`. You can validate access try to login in https://oss.sonatype.org/.
 
 . [[github-setup]]GitHub setup
 +
@@ -148,13 +148,15 @@ Check code is correct, clone the newly created tag and deploy directly with `mvn
 
 . Synchronize with Maven Central
 +
-IMPORTANT: If this is not done the files remain in a staged state for 24 hours, after which they are deleted.
+If everything went fine, artifacts will be in a Staging Repository in https://oss.sonatype.org.
 +
-Go to Asciidoctor's maven repository in Bintray (https://bintray.com/asciidoctor/maven/asciidoctor-maven-plugin/) to complet the process.
-Use the `Sync` button in the Bintray interface to make the release permanent in Maven Central.
+Login with your account and push the "Close" button .
+Validations happen during this moment, so error can still occur.
+Check the "Activity" tab below for any hint on errors.
 +
-Fill the login information with your OS Sonatype account, and press the `Sync` button found in the `Maven Central` tab.
-
+If ok, an email is sent account owner.
++
+Finally, push the "Release" button to complete the process.
+Files will be publicly available in a few minutes.
++
 . Create the release in GitHub.
-
-. Finally, update tag reference in main site's section in https://github.com/asciidoctor/asciidoctor.org/blob/master/docs/asciidoctor-maven-plugin.adoc.
