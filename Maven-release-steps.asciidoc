@@ -59,31 +59,17 @@ Add your GitHub credentials to your Maven settings (`{maven-settings-path}`) as 
 <1> The id must match exactly the id used in the command in later steps
 <2> Note it's the username, not the email account
 
-. [[gpg-setup]]Maven's GPG setup
+. [[gpg-setup]]Environment GPG setup
 +
-Add your GPG information to your Maven settings (`{maven-settings-path}`) as a profile.
+Expose your GPG key information as environment variables.
 +
-The use of a profile is recommended to be able to use different signing configurations and keep configuration tidy, but it's not mandatory.
+Use `gpg --list-keys` to obtain the key name.
 +
-
-[source,xml]
+[source,shell]
 ----
-<profile>
-	<id>gpg</id>
-	<properties>
-		<gpg.executable>gpg2</gpg.executable>
-		<gpg.passphrase>GPG_PASSPHRASE</gpg.passphrase> <1>
-	</properties>
-</profile>
-
-<activeProfiles>
-	<activeProfile>gpg</activeProfile> <2>
-</activeProfiles>
+export GPG_KEYNAME="..."
+export GPG_PASSPHRASE="..."
 ----
-<1> Passphrase to your GPG keychain
-<2> Profile activated by default
-
-If you have more than one key, set `<keyname>` in the `maven-gpg-plugin` plugin configuration with the keu id.
 
 == Plugin release steps
 
