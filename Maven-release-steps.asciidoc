@@ -81,18 +81,18 @@ Before continuing, please check that:
 - [x] gpg maven profile is <<gpg-setup, activated>>, or else it will fail when trying to sign
 - [x] `git` and gpg (binary name may deppend on tool used) command is available in the shell path
 - [x] Github credentials are available. If not cached, you need to add them in settings.xml, and use -Dproject.scm.id=github as seen in <<github-setup,previous section>>
-- [x] Signature works. You can test it with this command `mvn verify -Prelease -Pgpg -DskipTests -Dgpg.keyname={KEY_ID}`. Use `gpg --list-secret-keys --keyid-format SHORT` to obtain the KEY_ID.
+- [x] Signature works. You can test it with this command `mvn verify -Prelease -DskipTests -Dgpg.keyname={KEY_ID}`. Use `gpg --list-secret-keys --keyid-format SHORT` to obtain the KEY_ID.
 - [x] All tests pass! Remember to run `mvn verify -Prun-its` to execute integration tests
 ====
 
 . Update documentation
 +
 Last commit before release should leave everything ready since it will be the last in the tag.
-The following changes to documentations must be done:
+The following changes to documentation must be done:
 +
-** Update :release-version: attribute in `README.adoc`.
+** Update `:release-version:` and `:maven-site-plugin-version:` attribute in `README.adoc`.
 ** Add reference to the old README in the proper tag in the `README.adoc` introduction note.
-** Update version and release version in `antora.yml`.
+** Update `version`, `release-version` and `maven-site-plugin-version` in `antora.yml`.
 ** Assign version to `Unreleased` section in CHANGELOG.
 ** Look for TODO's in docs that need to be made availabel for next release
 
