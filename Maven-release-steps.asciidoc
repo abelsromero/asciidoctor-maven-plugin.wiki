@@ -96,6 +96,16 @@ The following changes to documentation must be done:
 ** Assign version to `Unreleased` section in CHANGELOG.
 ** Look for TODO's in docs that need to be made availabel for next release
 
+. Validate code
+
+Run full tests and signature
+
+ $ mvn verify -Prun-its -Prelease
+
+Clean any generated resource
+
+ $ mvn clean
+
 . Prepare the release
 +
 If you want to test this in your own github repo, replace the owner (`asciidoctor`) with your GitHub username in the `<scm>` section.
@@ -103,7 +113,10 @@ If you want to test this in your own github repo, replace the owner (`asciidocto
 Execute the prepare goal of the `maven-release-plugin`.
 You'll have to adjust `developmentVersion`, `releaseVersion` and `tag`.
 
- $ mvn -B release:prepare
+ $ mvn -B release:prepare -Darguments="-Prelease -DskipTests"
++
+During this step, if you have git commit signature enabled, a pop-up will ask for your pass, pay attention it's NOT the gpg artifacts 
+signature.
 +
 If something fails during this step:
 +
