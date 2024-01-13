@@ -159,3 +159,5 @@ Finally, push the "Release" button to complete the process.
 Files will be publicly available in a few minutes.
 +
 . Create the release in GitHub.
++
+. Report on socials and https://asciidoctor.zulipchat.com/#narrow/stream/279652-announce.C2.A0.F0.9F.93.A2/topic/releases
