@@ -120,7 +120,7 @@ signature.
 +
 If something fails during this step:
 +
-** Run `mvn release:rollback`: this will undo changes locally and remove remote tag if it has been already created. But it will create another commit restoring original version.
+** Run `mvn release:rollback`: this will undo changes locally and remove the created remote tag. But it will create another commit restoring original version.
 ** Reset commits made by the plugin in your local repo and push force to remote to restore if necessary.
 ** Check all previous steps and restart.
 +
