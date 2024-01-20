@@ -81,7 +81,7 @@ Before continuing, please check that:
 - [x] gpg maven profile is <<gpg-setup, activated>>, or else it will fail when trying to sign
 - [x] `git` and gpg (binary name may deppend on tool used) command is available in the shell path
 - [x] Github credentials are available. If not cached, you need to add them in settings.xml, and use -Dproject.scm.id=github as seen in <<github-setup,previous section>>
-- [x] Signature works. You can test it with this command `mvn verify -Prelease -DskipTests -Dgpg.keyname={KEY_ID}`. Use `gpg --list-secret-keys --keyid-format SHORT` to obtain the KEY_ID.
+- [x] Signature works. You can test it with this command `mvn verify -Prelease -Dmaven.test.skip -Dgpg.keyname={KEY_ID}`. Use `gpg --list-secret-keys --keyid-format SHORT` to obtain the KEY_ID.
 - [x] All tests pass! Remember to run `mvn verify -Prun-its` to execute integration tests
 ====
 
@@ -113,7 +113,7 @@ If you want to test this in your own github repo, replace the owner (`asciidocto
 Execute the prepare goal of the `maven-release-plugin`.
 You'll have to adjust `developmentVersion`, `releaseVersion` and `tag`.
 
- $ mvn -B release:prepare -Darguments="-Prelease -DskipTests"
+ $ mvn -B release:prepare -Darguments="-Prelease -Dmaven.test.skip"
 +
 During this step, if you have git commit signature enabled, a pop-up will ask for your pass, pay attention it's NOT the gpg artifacts 
 signature.
@@ -131,12 +131,12 @@ If custom version or tag is required, these can be set passing `-DreleaseVersion
 +
 Execute Maven's deploy goal to publish in Maven Central
 
- $ mvn release:perform -Darguments="-Prelease -DskipTests"
+ $ mvn release:perform -Darguments="-Prelease -Dmaven.test.skip"
 +
 [NOTE]
 ====
 * Depending on the OS and key management during the process you'll be asked for your gpg passphrase. The same set in `settings.xml`.
-* You can add -DskipTests to _-Darguments_ if everything has been checked before to speed up this step.
+* You can add -Dmaven.test.skip to _-Darguments_ if everything has been checked before to speed up this step.
 Add _-Pgpg_ if the profile is not activated by default.
 ====
 +
