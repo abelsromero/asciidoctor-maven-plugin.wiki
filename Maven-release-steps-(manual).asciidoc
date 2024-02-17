@@ -91,10 +91,10 @@ Last commit before release should leave everything ready since it will be the la
 The following changes to documentation must be done:
 +
 ** Update `:release-version:` and `:maven-site-plugin-version:` attribute in `README.adoc`.
-** Add reference to the old README in the proper tag in the `README.adoc` introduction note.
-** Update `version` (in case of new major/minor), `release-version` and `maven-site-plugin-version` in `antora.yml`.
+** (only v2.2.x) Add reference to the old README in the proper tag in the `README.adoc` introduction note.
+** Update `version` (in case of new major/minor change), `release-version` and `maven-site-plugin-version` in `antora.yml`.
 ** Assign version to `Unreleased` section in CHANGELOG.
-** Look for TODO's in docs that need to be made availabel for next release
+** Look for TODO's in docs that need to be made available for next release.
 
 . Validate code
 
