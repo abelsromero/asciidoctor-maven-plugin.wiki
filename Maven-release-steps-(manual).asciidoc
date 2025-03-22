@@ -90,6 +90,8 @@ Before continuing, please check that:
 Last commit before release should leave everything ready since it will be the last in the tag.
 The following changes to documentation must be done:
 +
+** Confirm if release is minor or patch and update Maven configuration accordingly
+** Review all added `@since` are correct
 ** Update `:release-version:` and `:maven-site-plugin-version:` attribute in `README.adoc`.
 ** (only v2.2.x) Add reference to the old README in the proper tag in the `README.adoc` introduction note.
 ** Update `version` (in case of new major/minor change), `release-version` and `maven-site-plugin-version` in `antora.yml`.
